@@ -9,6 +9,7 @@ import io.github.isaquefontinele.lido.capture.PageFetcher
 import io.github.isaquefontinele.lido.capture.QueueRunTrigger
 import io.github.isaquefontinele.lido.capture.QueuedExtractionScheduler
 import io.github.isaquefontinele.lido.capture.RetryPolicy
+import io.github.isaquefontinele.lido.capture.ShareInbox
 import io.github.isaquefontinele.lido.db.LidoDatabase
 import io.github.isaquefontinele.lido.library.LibraryRepository
 import io.ktor.client.HttpClient
@@ -67,6 +68,7 @@ val sharedModule = module {
     single { RetryPolicy() }
     single { FetchQueueProcessor(get(), get(), get(), now = ::now) }
     single<ExtractionScheduler> { QueuedExtractionScheduler(get(), get(), get()) }
+    single { ShareInbox(get(), get()) }
 }
 
 fun initKoin(appDeclaration: KoinAppDeclaration = {}): KoinApplication = startKoin {

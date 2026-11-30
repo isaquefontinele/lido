@@ -26,7 +26,7 @@ composeApp/   KMP library with the shared Compose UI. Exports the `ComposeApp` f
 shared/       KMP library with non-UI code: SQLDelight database, repositories, Koin modules.
               Feature areas from the README (capture, reader, library, highlights, sync,
               importexport) start as packages here and are split into modules only when needed.
-iosApp/       Xcode host app (generated from iosApp/project.yml with XcodeGen).
+iosApp/       Xcode host app + Share Extension (generated from iosApp/project.yml with XcodeGen).
 ```
 
 Dependency direction: `androidApp` → `composeApp` → `shared`. `shared` must not depend on Compose.
@@ -49,6 +49,10 @@ open iosApp/iosApp.xcodeproj               # run on iOS (the build phase calls G
 After editing `iosApp/project.yml`, regenerate the project with `cd iosApp && xcodegen generate`.
 Only Apple Silicon simulators are configured (`iosSimulatorArm64`); command-line builds against a
 generic simulator destination need `ARCHS=arm64`. The static framework requires `-lsqlite3`.
+The Share Extension (`iosApp/ShareExtension`, no Kotlin inside) writes each share as JSON into
+`ShareInbox/` in the App Group container; the app imports it via `drainShareInbox` when it becomes
+active. The App Group id is the `APP_GROUP_ID` placeholder in `iosApp/project.yml`; never commit a
+team id or provisioning files.
 SQLDelight code is generated from `shared/src/commonMain/sqldelight/**.sq` on build.
 
 ## Conventions
